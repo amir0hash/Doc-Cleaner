@@ -47,11 +47,11 @@ def getFourPagePoints(pts, image):
 
     s = pts.sum(axis=1)
     rect[0] = pts[np.argmin(s)]
-    rect[2] = pts[np.argmax(s)]
+    rect[3] = pts[np.argmax(s)]
 
     diff = np.diff(pts, axis=1)
     rect[1] = pts[np.argmin(diff)]
-    rect[3] = pts[np.argmax(diff)]
+    rect[2] = pts[np.argmax(diff)]
 
     imageHighlight = image.copy()
     for point in rect:
@@ -98,7 +98,7 @@ def main(image):
     page_contour, contours = findPageContour(imageEdge)
     imageConDraw = drawingAllContours(image_np,contours,page_contour)
     if page_contour is not None:
-        points, highlightFourPointImage = getFourPagePoints(page_contour)
+        points, highlightFourPointImage = getFourPagePoints(page_contour, image_np)
     else:
         # alghorithem failed to find page contour
         process_status = False

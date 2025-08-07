@@ -1,5 +1,5 @@
 import streamlit as st
-from utils import process_image
+from utilsCopy import main
 
 st.set_page_config(page_title="Document Cleaner", layout="wide")
 st.title("📄 Document Cleaner")
@@ -24,8 +24,8 @@ with col2:
 with col3:
     st.header("Output")
     if uploaded_image is not None and run_process:
-        _, _, _, result_image = process_image(uploaded_image)
-        st.image(result_image)
+        warpedImage, stackedImage = main(uploaded_image)
+        st.image(warpedImage)
 
 
 
@@ -35,20 +35,20 @@ with col3:
 
 
 
-cole1, cole2, cole3, cole4 = st.columns(4)
-if uploaded_image is not None and run_process:
-    gray, gaussianBlur, cannyEdge, contours = process_image(uploaded_image)
-    with cole1:
-        st.write("gray Scale:")
-        st.image(gray)
+# cole1, cole2, cole3, cole4 = st.columns(4)
+# if uploaded_image is not None and run_process:
+#     gray, gaussianBlur, cannyEdge, contours = process_image(uploaded_image)
+#     with cole1:
+#         st.write("gray Scale:")
+#         st.image(gray)
 
-    with cole2:
-        st.write("Gaussian Blur:")
-        st.image(gaussianBlur)
+#     with cole2:
+#         st.write("Gaussian Blur:")
+#         st.image(gaussianBlur)
 
-    with cole3:
-        st.write("Canny Edge:")
-        st.image(cannyEdge)
-    with cole4:
-        st.write("contours:")
-        st.image(contours)
+#     with cole3:
+#         st.write("Canny Edge:")
+#         st.image(cannyEdge)
+#     with cole4:
+#         st.write("contours:")
+#         st.image(contours)
