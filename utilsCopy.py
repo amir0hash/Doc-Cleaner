@@ -4,7 +4,6 @@ from PIL import Image
 
 # 1. Loading image
 def Load_image(image_file):
-    process_status = True
     image = Image.open(image_file)
     image_np = np.array(image)
     return image_np
@@ -56,7 +55,7 @@ def getFourPagePoints(pts, image):
     imageHighlight = image.copy()
     for point in rect:
         x, y = map(int, point)
-        cv2.circle(imageHighlight, (x, y), 10, (0, 0, 255), -1)
+        cv2.circle(imageHighlight, (x, y), 10, (255, 0, 0), -1)
 
     return rect, imageHighlight
 
@@ -93,18 +92,36 @@ def stack_images(scale, imgArray):
     return stacked
 
 def main(image):
+    process_status = True
     image_np = Load_image(image)
     imageGray, imageBlur, imageEdge = preProcessing(image_np)
     page_contour, contours = findPageContour(imageEdge)
     imageConDraw = drawingAllContours(image_np,contours,page_contour)
+    # if we found any Page contour this should run
     if page_contour is not None:
         points, highlightFourPointImage = getFourPagePoints(page_contour, image_np)
+        warpedEndImage = getTransform(image_np, points)
+        H,W = image_np.shape[:2]
+        warpedImageResize = cv2.resize(warpedEndImage,(W,H))
+
+        # some filter for making more 
+        # denoised_img = cv2.fastNlMeansDenoisingColored(warpedImageResize, None, 10, 10, 7, 21)
+        kernel = np.array([[-1, -1, -1],
+                    [-1,  9, -1],
+                    [-1, -1, -1]])
+        sharpened_image = cv2.filter2D(warpedImageResize, -1, kernel)
+
+        stackedImage = stack_images(0.5,[
+                                    [image_np,imageGray,imageBlur,imageEdge],
+                                    [imageConDraw,highlightFourPointImage,warpedImageResize,sharpened_image]
+                                    ]
+                                    )
     else:
         # alghorithem failed to find page contour
         process_status = False
-    warpedImage = getTransform(image_np, points)
+        return process_status, None, None
 
-    stackedImage = stack_images(0.5,[[image_np,imageGray,imageBlur,imageEdge,imageConDraw,highlightFourPointImage]])
-
-    return warpedImage, stackedImage
+    
+    if process_status:
+        return  process_status, warpedImageResize, stackedImage
     

@@ -6,7 +6,7 @@ st.title("📄 Document Cleaner")
 
 
 
-
+# upload section
 uploaded_image = st.file_uploader("Select your image:", type=["jpg", "jpeg", "png"])
 
 
@@ -14,20 +14,29 @@ uploaded_image = st.file_uploader("Select your image:", type=["jpg", "jpeg", "pn
 col1, col2, col3 = st.columns([3,1,3])
 
 with col1:
+    # showing uploaded image
     st.header("Input")
     if uploaded_image is not None:
         st.image(uploaded_image)
 
 with col2:
+    # button for running process
     run_process = st.button('Clean',key=None, help=None, on_click=None, icon=None, disabled=False)
 
 with col3:
     st.header("Output")
+    # if user upload image & click button:
     if uploaded_image is not None and run_process:
-        warpedImage, stackedImage = main(uploaded_image)
-        st.image(warpedImage)
+        process_stat, warpedImage, stackedImage = main(uploaded_image)
+        if process_stat is True:
+            st.image(warpedImage)
+        else:
+            st.write('failed to finding page!')
+            st.write('Notice:please upload a paper with more contrast between Doc & background')
+        
 
-
+if process_stat:
+    st.image(stackedImage)
 
 
 
