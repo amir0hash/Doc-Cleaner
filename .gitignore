@@ -1,4 +1,5 @@
 __pycache__/
-images/
-
+images/*
 !images/6.jpg
+!images/readmeImages/quikShow.png
+!images/readmeImages/
