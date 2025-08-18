@@ -1,11 +1,11 @@
 import streamlit as st
-from utilsCopy import main
+from utils import main
 
 st.set_page_config(page_title="Document Cleaner", layout="wide")
 st.title("📄 Document Cleaner")
 
 
-
+process_stat = None
 # upload section
 uploaded_image = st.file_uploader("Select your image:", type=["jpg", "jpeg", "png"])
 
